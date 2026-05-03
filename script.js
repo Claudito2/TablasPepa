@@ -17,7 +17,24 @@ function mostrarNotificacion(mensaje) {
     setTimeout(() => toast.classList.remove("mostrar"), 3000);
 }
 
-// === LÓGICA DE LA CALCULADORA ===
+function respaldoMaestro() {
+    const datosCompletos = {
+        ingredientesActuales: ingredientes,
+        misPlantillas: plantillasGuardadas,
+        fechaRespaldo: new Date().toLocaleDateString()
+    };
+
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(datosCompletos));
+    const downloadAnchorNode = document.createElement('a');
+    downloadAnchorNode.setAttribute("href", dataStr);
+    downloadAnchorNode.setAttribute("download", "respaldo_bocacielo_total.json");
+    document.body.appendChild(downloadAnchorNode);
+    downloadAnchorNode.click();
+    downloadAnchorNode.remove();
+    
+    mostrarNotificacion("Copia de seguridad creada. ¡Guárdala en tu Drive!");
+}
+
 function calcular() {
     const precioKilo = document.getElementById("precioKilo").value;
     const gramos = document.getElementById("gramos").value;
@@ -126,7 +143,33 @@ function exportarDatos() {
 
 function importarDatos(event) {
     const lector = new FileReader();
-    lector.onload = function(e) { ingredientes = JSON.parse(e.target.result); mostrarIngredientes(); };
+    lector.onload = function(e) {
+        try {
+            const contenido = JSON.parse(e.target.result);
+            
+            // Si el archivo tiene la estructura de "Respaldo Total"
+            if (contenido.misPlantillas) {
+                if (confirm("Pepita, se encontraron plantillas guardadas. ¿Quieres restaurar todo el sistema?")) {
+                    plantillasGuardadas = contenido.misPlantillas;
+                    ingredientes = contenido.ingredientesActuales || [];
+                    
+                    localStorage.setItem("misPlantillas", JSON.stringify(plantillasGuardadas));
+                    localStorage.setItem("ingredientes", JSON.stringify(ingredientes));
+                    
+                    actualizarSelector();
+                    mostrarIngredientes();
+                    mostrarNotificacion("¡Sistema restaurado con éxito!");
+                }
+            } else {
+                // Si es solo una lista de ingredientes antigua
+                ingredientes = contenido;
+                mostrarIngredientes();
+                mostrarNotificacion("Tabla cargada correctamente");
+            }
+        } catch (err) {
+            alert("Error al leer el archivo. Asegúrate de que sea un respaldo válido.");
+        }
+    };
     if(event.target.files[0]) lector.readAsText(event.target.files[0]);
 }
 
