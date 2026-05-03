@@ -1,0 +1,172 @@
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Saira', sans-serif;
+    background: linear-gradient(135deg, #ff4e8a, #c96b5c);
+    padding: 30px;
+    margin: 0;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+}
+
+
+.oculto {
+    display: none !important;
+}
+
+
+.btn-gigante {
+    display: block;
+    width: 100%;
+    padding: 30px;
+    margin-bottom: 20px;
+    font-size: 20px;
+    border-radius: 15px;
+    background: white;
+    color: #5b4caf;
+    border: 3px solid #5b4caf;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+.btn-gigante:hover {
+    background: #5b4caf;
+    color: white;
+    transform: translateY(-5px);
+}
+
+.btn-volver {
+    background: #5b4caf;
+    margin-bottom: 20px;
+}
+.btn-volver:hover {
+    background: #3b3369;
+}
+
+.card {
+    font-family: 'Montserrat', sans-serif;
+    background: white;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.item-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 10px 0;
+}
+
+#lista, #listaPlantilla {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+input, select {
+    margin-top: 10px;
+    margin-bottom: 12px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+}
+
+button, .btn-archivo {
+    font-family: 'Montserrat', sans-serif;
+    padding: 12px 18px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #5b4caf;
+    color: white;
+    font-weight: bold;
+    transition: 0.2s;
+    display: inline-block;
+    text-align: center;
+}
+
+button:hover, .btn-archivo:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+.btn-excel { background: #5b4caf; }
+.btn-excel:hover { background: #4d4385; }
+
+.acciones-finales {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+#totalPeso, #totalPesoPlantilla { color: #666; margin-bottom: 5px; }
+#total, #totalPlantilla { font-size: 1.2em; color: #5b4caf; }
+
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 1000;
+}
+.toast.mostrar { opacity: 1; }
+
+/* NUEVO: Estilos para la tabla oficial tipo ODEPA */
+.tabla-odepa {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+.tabla-odepa th, .tabla-odepa td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.tabla-odepa th {
+    background-color: #5b4caf;
+    color: white;
+    font-weight: bold;
+}
+
+.tabla-odepa tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.tabla-odepa tr:hover {
+    background-color: #f1f1f1;
+}
+
+.contenedor-tabla {
+    overflow-x: auto; /* Permite deslizar la tabla hacia los lados en el iPhone */
+    border-radius: 10px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.05);
+}
+
+@media (max-width: 600px) {
+    body { padding: 10px; }
+    .item-lista { flex-direction: column; align-items: flex-start; }
+    .item-lista div { align-self: flex-end; }
+    .acciones-finales button, .btn-archivo { width: 100%; }
+}

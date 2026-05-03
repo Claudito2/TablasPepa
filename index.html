@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title> Calculadora De Tablas </title>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Saira:wght@400;700&family=Vollkorn:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="manifest" href="manifest.json">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Bocacielo Tablas">
+    <link rel="apple-touch-icon" href="icono.png">
+</head>
+<body>
+    <div id="notificacion" class="toast"></div>
+
+    <!-- PANTALLA 1: MENÚ PRINCIPAL -->
+    <div class="container" id="pantalla-inicio">
+        <h1 style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Gestor de Tablas</h1>
+        <button class="btn-gigante" onclick="cambiarPantalla('pantalla-calculadora')">🧮 Nueva Tabla / Calculadora</button>
+        <button class="btn-gigante" onclick="cambiarPantalla('pantalla-gestor')">📝 Gestor de Plantillas</button>
+        <button class="btn-gigante" onclick="cambiarPantalla('pantalla-temporada')">🍎 Guía de Temporada</button>
+    </div>
+
+    <!-- PANTALLA 2: CALCULADORA Y PEDIDOS -->
+    <div class="container oculto" id="pantalla-calculadora">
+        <button class="btn-volver" onclick="cambiarPantalla('pantalla-inicio')">⬅ Volver al Inicio</button>
+        <h1 style="color: rgb(0, 0, 0);">Calculadora de Costos</h1>
+
+        <div class="card">
+            <h2> Regla de 3 </h2>
+            <label> Precio por kilo: </label>
+            <input type="number" id="precioKilo">
+            <label> Gramos: </label>
+            <input type="number" id="gramos">
+            <button onclick="calcular()">Calcular</button>
+            <p id="resultado"></p>
+        </div>
+
+        <div class="card" style="background: #f8f9fa; border: 2px dashed #ccc; font-family: 'Montserrat', serif;">
+            <div style="width: 100%;">
+                <h3>Cargar Plantilla Guardada</h3>
+                <div style="display: flex; gap: 10px;">
+                    <select id="selectorMenu" style="font-family: 'Montserrat', serif; flex-grow: 1;"></select>
+                    <button onclick="cargarPlantilla()" style="font-family: 'Montserrat', serif; margin-top: 0;">Cargar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nueva tarjeta contenedora para los inputs -->
+        <div class="card">
+            <h3>Agregar ingredientes</h3>
+            <input id="nombre" placeholder="Nombre:">
+            <input id="gramosInput" type="number" placeholder="Gramos">
+            <input id="precioInput" type="number" placeholder="Precio por kilo">
+            
+            <!-- Agrupamos los botones para que queden juntos -->
+            <div style="display: flex; gap: 10px; margin-top: 5px;">
+                <button onclick="agregarIngrediente()">Agregar</button>
+                <button onclick="limpiarTabla()" style="background: #dc3545;">Limpiar Tabla</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h4> Lista del Pedido Actual: </h4>
+            <div id="lista"></div>
+            <h5 id="totalPeso"></h5>
+            <h5 id="total"></h5>
+        </div>
+
+        <div class="card" style="margin-top: 25px;">
+            <h3>Precios</h3>
+            <canvas id="grafico"></canvas>
+        </div>
+        
+        <div class="acciones-finales">
+            <input type="file" id="subirArchivo" onchange="importarDatos(event)" style="display: none;">
+            <label for="subirArchivo" class="btn-archivo">Seleccionar archivo</label>
+            <button onclick="exportarDatos()">Exportar JSON</button>
+            <button onclick="exportarCSV()" class="btn-excel">Exportar a Excel</button>
+        </div>
+    </div>
+
+    <div class="container oculto" id="pantalla-gestor">
+        <button class="btn-volver" onclick="cambiarPantalla('pantalla-inicio')">⬅ Volver al Inicio</button>
+        <h1 style="color: rgb(0, 0, 0);">Crear Nueva Plantilla</h1>
+
+        <div class="card" style="border: 2px solid #5b4caf;">
+            <h3>1. Nombre del Menú</h3>
+            <input id="nombrePlantilla" placeholder="Ej: Tabla Premium 4 personas" style="border: 1px solid #5b4caf;">
+        </div>
+
+        <!-- Tarjeta contenedora para los inputs de la plantilla -->
+        <div class="card">
+            <h3>2. Agregar ingredientes al menú</h3>
+            <input id="nombreP" placeholder="Nombre ingrediente:">
+            <input id="gramosP" type="number" placeholder="Gramos">
+            <input id="precioP" type="number" placeholder="Precio por kilo">
+            
+            <div style="display: flex; margin-top: 5px;">
+                <button onclick="agregarIngredientePlantilla()">Añadir al menú</button>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 25px;">
+            <h4> Ingredientes de esta plantilla: </h4>
+            <div id="listaPlantilla"></div>
+            <h5 id="totalPesoPlantilla"></h5>
+            <h5 id="totalPlantilla"></h5>
+        </div>
+
+        <button onclick="guardarPlantillaFinal()" style="width: 100%; font-size: 18px; padding: 15px; background: #5b4caf;">💾 Guardar Plantilla en el Sistema</button>
+    </div>
+
+    <div class="container oculto" id="pantalla-temporada">
+        <button class="btn-volver" onclick="cambiarPantalla('pantalla-inicio')">⬅ Volver al Inicio</button>
+        <h1 style="color: rgb(0, 0, 0);">MAT: Alimentos de Temporada</h1>
+        <p style="color: rgb(0, 0, 0); text-align: center; margin-bottom: 20px; font-weight: bold;">
+            Precios y recomendaciones para optimizar tus tablas.
+        </p>
+
+        <div class="card" style="border-left: 5px solid #5b4caf;">
+            <h3>📊 Tabla Referencial de Precios</h3>
+            <p style="font-size: 14px; color: #666; margin-bottom: 15px;">
+                Guía rápida de los ingredientes más convenientes de la temporada actual. 
+            </p>
+            
+            <div class="contenedor-tabla">
+                <table class="tabla-odepa">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Variedad</th>
+                            <th>Precio Est. ($/kg)</th>
+                            <th>Recomendación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>🍅 Tomate Cherry</td>
+                            <td>Cocktail / Cherry</td>
+                            <td>$2.000 - $3.000</td>
+                            <td>Clásico en tablas. Invernadero estable todo el año.</td>
+                        </tr>
+                        <tr>
+                            <td>🥕 Zanahoria</td>
+                            <td>Primera</td>
+                            <td>$800 - $1.200</td>
+                            <td>Económica. Base ideal para bastones y dips.</td>
+                        </tr>
+                        <tr>
+                            <td>🥒 Pepino</td>
+                            <td>Ensalada / Alaska</td>
+                            <td>$1.000 - $1.500</td>
+                            <td>Fresco y muy rendidor cortado en rodajas.</td>
+                        </tr>
+                        <tr>
+                            <td>🍄 Champiñón</td>
+                            <td>París (Blanco)</td>
+                            <td>$3.500 - $4.500</td>
+                            <td>Cultivo de interior, precio siempre estable.</td>
+                        </tr>
+                        <tr>
+                            <td>🫒 Aceitunas</td>
+                            <td>Sevillana / Negra</td>
+                            <td>$3.500 - $5.000</td>
+                            <td>El clásico infaltable. Al estar en conserva, mantienen su precio y stock todo el año.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <a href="https://www.odepa.gob.cl/precios/mejores-alimentos-de-temporada" target="_blank" class="btn-gigante" style="text-decoration: none; text-align: center; margin-top: 25px; margin-bottom: 0; padding: 15px; font-size: 16px; background: #28a745; color: white; border-color: #28a745;">
+                🔍 Consultar Precios Oficiales en ODEPA
+            </a>
+            <p style="font-size: 12px; text-align: center; color: #5b4caf; margin-top: 10px;">
+                * Se abrirá la página oficial del Gobierno en una pestaña nueva.
+            </p>
+        </div>
+        
+        <div class="card" style="background: #fff3cd; border: 1px solid #ffeeba;">
+            <p style="margin: 0; color: #856404; font-size: 14px;">
+                <b>💡 Tip que te puede servir Pepita:</b> Los precios en las Ferias Libres suelen ser hasta un 40% más baratos que en los supermercados tradicionales según los últimos boletines MAT.
+            </p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

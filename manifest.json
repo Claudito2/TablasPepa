@@ -1,0 +1,16 @@
+{
+  "name": "Gestor de Tablas: Bocacielo",
+  "short_name": "Bocacielo Tablas",
+  "description": "Calculadora y gestor de plantillas para mi hermanita",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ff4e8a",
+  "theme_color": "#5b4caf",
+  "icons": [
+    {
+      "src": "icono.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
